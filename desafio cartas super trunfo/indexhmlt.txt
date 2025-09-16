@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Trunfo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Super Trunfo</h1>
+  <div id="jogo">
+    <div id="carta-jogador" class="carta"></div>
+    <div id="botoes">
+      <button id="btnSortear" onclick="sortearCarta()">Sortear Carta</button>
+      <button id="btnJogar" onclick="jogar()" disabled>Jogar</button>
+    </div>
+    <div id="carta-maquina" class="carta"></div>
+  </div>
+  <div id="resultado"></div>
+  <script src="script.js"></script>
+</body>
+</html>

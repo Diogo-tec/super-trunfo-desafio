@@ -1,0 +1,77 @@
+let cartas = [];
+let cartaJogador;
+let cartaMaquina;
+
+window.onload = () => {
+  fetch('cartas.json')
+    .then(response => response.json())
+    .then(data => {
+      cartas = data;
+      document.getElementById('btnSortear').disabled = false;
+    })
+    .catch(err => console.error('Erro ao carregar cartas:', err));
+};
+
+function sortearCarta() {
+  const indiceMaquina = Math.floor(Math.random() * cartas.length);
+  cartaMaquina = cartas[indiceMaquina];
+
+  let indiceJogador;
+  do {
+    indiceJogador = Math.floor(Math.random() * cartas.length);
+  } while (indiceJogador === indiceMaquina);
+
+  cartaJogador = cartas[indiceJogador];
+
+  exibirCarta('carta-jogador', cartaJogador);
+  document.getElementById('btnJogar').disabled = false;
+  document.getElementById('btnSortear').disabled = true;
+
+  document.getElementById('resultado').innerText = '';
+}
+
+function exibirCarta(idElemento, carta) {
+  const div = document.getElementById(idElemento);
+  let html = `<h2>${carta.nome}</h2>`;
+  html += `<img src="${carta.imagem}" alt="${carta.nome}" style="max-width: 100%; height: auto;">`;
+  html += '<div class="atributos">';
+  for (const atributo in carta.atributos) {
+    html += `<label><input type="radio" name="atributo" value="${atributo}"> ${atributo}: ${carta.atributos[atributo]}</label><br>`;
+  }
+  html += '</div>';
+  div.innerHTML = html;
+}
+
+function obterAtributoSelecionado() {
+  const radios = document.getElementsByName('atributo');
+  for (const radio of radios) {
+    if (radio.checked) return radio.value;
+  }
+  return null;
+}
+
+function jogar() {
+  const atributo = obterAtributoSelecionado();
+  if (!atributo) {
+    alert('Selecione um atributo!');
+    return;
+  }
+
+  const valorJogador = cartaJogador.atributos[atributo];
+  const valorMaquina = cartaMaquina.atributos[atributo];
+
+  let resultadoTexto = '';
+  if (valorJogador > valorMaquina) {
+    resultadoTexto = 'Você venceu!';
+  } else if (valorJogador < valorMaquina) {
+    resultadoTexto = 'Você perdeu!';
+  } else {
+    resultadoTexto = 'Empate!';
+  }
+
+  exibirCarta('carta-maquina', cartaMaquina);
+  document.getElementById('resultado').innerText = resultadoTexto;
+
+  document.getElementById('btnJogar').disabled = true;
+  document.getElementById('btnSortear').disabled = false;
+}
